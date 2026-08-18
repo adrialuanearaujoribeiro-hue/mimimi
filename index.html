@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+        content="width=device-width, initial-scale=1.0">
+
+    <title>Uma perguntinha ❤️</title>
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            width: 100vw;
+            height: 100vh;
+
+            overflow: hidden;
+
+            background: #0d0d0d;
+
+            color: white;
+
+            font-family: Arial, sans-serif;
+        }
+
+        .tela {
+            width: 100%;
+            height: 100%;
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+            text-align: center;
+        }
+
+        .conteudo {
+            width: 90%;
+            max-width: 500px;
+        }
+
+        .coracao {
+            font-size: 75px;
+
+            animation: pulsar 1.2s infinite;
+        }
+
+        h1 {
+            font-size: 34px;
+
+            margin: 20px 0 10px;
+        }
+
+        .subtitulo {
+            color: #ffb6c1;
+
+            font-size: 17px;
+
+            margin-bottom: 40px;
+        }
+
+        button {
+            border: none;
+
+            border-radius: 50px;
+
+            padding: 15px 30px;
+
+            font-size: 18px;
+
+            font-weight: bold;
+
+            touch-action: manipulation;
+
+            user-select: none;
+
+            -webkit-user-select: none;
+        }
+
+        #sim {
+            background: #ff6f91;
+
+            color: white;
+
+            box-shadow:
+                0 0 20px
+                rgba(255, 111, 145, 0.5);
+
+            transition: transform 0.2s;
+        }
+
+        /*
+        O NÃO fica por cima da página.
+        */
+
+        #nao {
+            position: fixed;
+
+            left: 58%;
+            top: 62%;
+
+            background: #333;
+
+            color: white;
+
+            z-index: 999;
+
+            transition:
+                left 0.12s ease,
+                top 0.12s ease;
+        }
+
+        #resultado {
+            display: none;
+        }
+
+        #resultado h2 {
+            color: #ffb6c1;
+
+            font-size: 38px;
+        }
+
+        #resultado p {
+            font-size: 20px;
+
+            line-height: 1.6;
+        }
+
+        .coracao-final {
+            font-size: 100px;
+
+            animation: pulsar 1s infinite;
+        }
+
+        .coracao-subindo {
+            position: fixed;
+
+            bottom: -50px;
+
+            pointer-events: none;
+
+            animation:
+                subir 5s linear forwards;
+        }
+
+        @keyframes pulsar {
+
+            0% {
+                transform: scale(1);
+            }
+
+            50% {
+                transform: scale(1.15);
+            }
+
+            100% {
+                transform: scale(1);
+            }
+
+        }
+
+        @keyframes subir {
+
+            from {
+                transform:
+                    translateY(0)
+                    rotate(0deg);
+
+                opacity: 1;
+            }
+
+            to {
+                transform:
+                    translateY(-110vh)
+                    rotate(360deg);
+
+                opacity: 0;
+            }
+
+        }
+
+        @media (max-width: 500px) {
+
+            h1 {
+                font-size: 30px;
+            }
+
+            .coracao {
+                font-size: 65px;
+            }
+
+            button {
+                font-size: 16px;
+
+                padding:
+                    14px 25px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+    <!-- PERGUNTA -->
+
+    <div
+        class="tela"
+        id="pergunta"
+    >
+
+        <div class="conteudo">
+
+            <div class="coracao">
+                ❤️
+            </div>
+
+            <h1>
+                Você me ama?
+            </h1>
+
+            <div class="subtitulo">
+                Pense bem antes de responder... 👀
+            </div>
+
+            <button id="sim">
+                SIM ❤️
+            </button>
+
+        </div>
+
+    </div>
+
+
+    <!-- NÃO -->
+
+    <button id="nao">
+        NÃO 😭
+    </button>
+
+
+    <!-- RESULTADO -->
+
+    <div
+        class="tela"
+        id="resultado"
+    >
+
+        <div class="conteudo">
+
+            <div class="coracao-final">
+                💗
+            </div>
+
+            <h2>
+                EU SABIA! 😭❤️
+            </h2>
+
+            <p>
+                Sabia que você não conseguiria
+                <br>
+                resistir a essa pergunta.
+            </p>
+
+            <p>
+                Eu também te amo. ♡
+            </p>
+
+            <div style="font-size: 30px;">
+                💕 💗 💕 💗 💕
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <script>
+
+        const botaoNao =
+            document.getElementById("nao");
+
+        const botaoSim =
+            document.getElementById("sim");
+
+        const pergunta =
+            document.getElementById("pergunta");
+
+        const resultado =
+            document.getElementById("resultado");
+
+
+        let fugas = 0;
+
+
+        /*
+        ==========================================
+        AQUI ESTÁ A PARTE IMPORTANTE ❤️
+        ==========================================
+
+        pointerdown acontece assim que o dedo
+        encosta no botão.
+
+        Não precisamos esperar o "click".
+        */
+
+        botaoNao.addEventListener(
+            "pointerdown",
+            function(event) {
+
+                event.preventDefault();
+
+                fugir();
+
+            }
+        );
+
+
+        function fugir() {
+
+            fugas++;
+
+
+            /*
+            Muda o texto depois de algumas tentativas
+            */
+
+            if (fugas === 2) {
+
+                botaoNao.innerText =
+                    "TEM CERTEZA? 🥺";
+
+            }
+
+            if (fugas === 4) {
+
+                botaoNao.innerText =
+                    "PENSA DIREITO 😭";
+
+            }
+
+            if (fugas === 6) {
+
+                botaoNao.innerText =
+                    "NÃO VALE 💔";
+
+            }
+
+            if (fugas >= 8) {
+
+                botaoNao.innerText =
+                    "ESSA OPÇÃO NÃO EXISTE ❤️";
+
+            }
+
+
+            /*
+            Tamanho da tela
+            */
+
+            const largura =
+                window.innerWidth;
+
+            const altura =
+                window.innerHeight;
+
+
+            /*
+            Tamanho do botão
+            */
+
+            const larguraBotao =
+                botaoNao.offsetWidth;
+
+            const alturaBotao =
+                botaoNao.offsetHeight;
+
+
+            /*
+            Mantém o botão dentro da tela
+            */
+
+            const margem = 10;
+
+
+            const x =
+                margem +
+                Math.random() *
+                (
+                    largura -
+                    larguraBotao -
+                    margem * 2
+                );
+
+
+            const y =
+                margem +
+                Math.random() *
+                (
+                    altura -
+                    alturaBotao -
+                    margem * 2
+                );
+
+
+            /*
+            NOVA POSIÇÃO
+            */
+
+            botaoNao.style.left =
+                x + "px";
+
+            botaoNao.style.top =
+                y + "px";
+
+
+            /*
+            O SIM vai crescendo
+            */
+
+            const escala =
+                Math.min(
+                    1 + fugas * 0.05,
+                    1.4
+                );
+
+
+            botaoSim.style.transform =
+                `scale(${escala})`;
+
+        }
+
+
+        /*
+        ==========================================
+        BOTÃO SIM ❤️
+        ==========================================
+        */
+
+        botaoSim.addEventListener(
+            "click",
+            function() {
+
+                pergunta.style.display =
+                    "none";
+
+                botaoNao.style.display =
+                    "none";
+
+                resultado.style.display =
+                    "flex";
+
+                criarCoracoes();
+
+            }
+        );
+
+
+        /*
+        ==========================================
+        CORAÇÕES
+        ==========================================
+        */
+
+        function criarCoracoes() {
+
+            setInterval(
+                function() {
+
+                    const coracao =
+                        document.createElement("div");
+
+
+                    coracao.className =
+                        "coracao-subindo";
+
+
+                    const tipos = [
+                        "❤️",
+                        "💕",
+                        "💗",
+                        "💖",
+                        "💘",
+                        "💞",
+                        "💓"
+                    ];
+
+
+                    coracao.innerText =
+                        tipos[
+                            Math.floor(
+                                Math.random() *
+                                tipos.length
+                            )
+                        ];
+
+
+                    coracao.style.left =
+                        Math.random() *
+                        100 +
+                        "vw";
+
+
+                    coracao.style.fontSize =
+                        (
+                            20 +
+                            Math.random() *
+                            25
+                        ) +
+                        "px";
+
+
+                    document.body.appendChild(
+                        coracao
+                    );
+
+
+                    setTimeout(
+                        function() {
+
+                            coracao.remove();
+
+                        },
+                        5000
+                    );
+
+                },
+                300
+            );
+
+        }
+
+    </script>
+
+</body>
+
+</html>
